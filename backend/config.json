@@ -1,0 +1,23 @@
+{
+  "server": {
+    "port": "8080"
+  },
+  "database": {
+    "path": "./data.db",
+    "log_enabled": false
+  },
+  "system_metrics": {
+    "default_commands": {
+      "cpu": "top -bn1 | grep '%Cpu' | awk '{print $2}'",
+      "memory": "free -m | grep Mem | awk '{printf \"%d,%d,%.1f\", $2, $3, $3/$2*100}'",
+      "disk": "df -BG / | tail -1 | awk '{gsub(/G/, \"\", $2); gsub(/G/, \"\", $3); gsub(/%/, \"\", $5); printf \"%s,%s,%s\", $2, $3, $5}'"
+    },
+    "server_commands": {
+      "192.168.1.100": {
+        "cpu": "vmstat 1 2 | tail -1 | awk '{print 100-$15}'",
+        "memory": "free -m | awk 'NR==2{printf \"%d,%d,%.1f\", $2,$3,$3*100/$2}'",
+        "disk": "df -h / | awk 'NR==2{gsub(/%/,\"\"); print $2\",\"$3\",\"$5}'"
+      }
+    }
+  }
+}
